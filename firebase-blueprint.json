@@ -1,0 +1,89 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Basic user information and settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastActiveAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "QuizResult": {
+      "title": "Quiz Result",
+      "description": "Details of a completed quiz session.",
+      "type": "object",
+      "properties": {
+        "subject": { "type": "string", "enum": ["GK", "English", "Biology", "Physics", "Chemistry", "Maths"] },
+        "topic": { "type": "string" },
+        "score": { "type": "integer" },
+        "total": { "type": "integer" },
+        "percentage": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subject", "topic", "score", "total", "timestamp"]
+    },
+    "UserProgress": {
+      "title": "User Progress",
+      "description": "Aggregated progress data.",
+      "type": "object",
+      "properties": {
+        "overallCompletion": { "type": "number" },
+        "streak": { "type": "integer" },
+        "weakAreas": { "type": "array", "items": { "type": "string" } },
+        "completedTopicsCount": { "type": "integer" }
+      }
+    },
+    "TopicCompletion": {
+      "title": "Topic Completion",
+      "description": "Records completion of a specific syllabus topic.",
+      "type": "object",
+      "properties": {
+        "topicId": { "type": "string" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["topicId", "completedAt"]
+    },
+    "LibraryItem": {
+      "title": "Library Item",
+      "description": "Saved notes or news articles for offline revision.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["note", "article"] },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "subject": { "type": "string" },
+        "topic": { "type": "string" },
+        "savedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "title", "content", "savedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "The user profile document."
+    },
+    "/users/{userId}/progress/summary": {
+      "schema": "UserProgress",
+      "description": "Summary of user progress."
+    },
+    "/users/{userId}/quizResults/{resultId}": {
+      "schema": "QuizResult",
+      "description": "History of quizzes taken by the user."
+    },
+    "/users/{userId}/completedTopics/{topicId}": {
+      "schema": "TopicCompletion",
+      "description": "Set of topics completed by the user."
+    },
+    "/users/{userId}/library/{itemId}": {
+      "schema": "LibraryItem",
+      "description": "Saved library items (notes/articles)."
+    }
+  }
+}
